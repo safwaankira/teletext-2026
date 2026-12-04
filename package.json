@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test \"test/**/*.test.mjs\""
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "build:decks": "node cli/teletext.mjs --deck web/decks/default.json https://feeds.bbci.co.uk/news/world/rss.xml https://www.thehindu.com/news/national/feeder/default.rss https://hnrss.org/frontpage --max 19"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,162 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Survey workspace state
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read core entry and model modules
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read task notes and run baseline tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read pages module and layout exports
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run the SSRF guard tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mutation check guard then run full suite
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 10 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Treat zlib decode errors as upstream errors
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the fetch tests with a local server.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run guarded fetch tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Try real feeds and run full suite
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 11 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run handler tests and full suite
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Live handler smoke test, mark task 12
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Try the CLI against a live feed
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run CLI tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Fix test expectations and rerun
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Inspect remaining failure
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Fix padding count, rerun suite
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 13 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Wire deck mode into the CLI
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the deck generator test (real temp file, injected fetch).
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run deck generator tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Add build:decks script, generate deck, run suite
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Inspect generated deck pages
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 14, final suite and status
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+I've finished tasks 10 to 14 and marked each one [x] after its tests passed. The full suite is green: 107 tests (76 before this run). Nothing is committed yet.
+
+**What was built**
+- **Task 10, URL check and private-address guard:** `parseTarget` and `isBlockedAddress` live in `netlify/lib/guard.mjs` and are re-exported from the function, as the design asks. Property 15 covers every blocked range, public addresses and random non-http schemes.
+- **Task 11, guarded fetch:** `safeFetch` is in `netlify/lib/fetch.mjs`. The address check runs inside the connection's own DNS lookup, so a name that points at a private address is refused before any connection is made. It also covers redirects (at most 3, each re-checked), the 8 s deadline, the 3 MB cap counted after decompression, charset detection and the content-type allow list. The tests use a local server and cover every case the task lists, plus a decompression bomb, which stops at 3,145,728 bytes.
+- **Task 12, the function:** `netlify/functions/compile.mjs` uses the modern format (`export default async (req) => Response`). It maps each error code to its status from the error table and returns `{error:{code, message}}`. It logs only the status and duration, never the URL.
+- **Task 13, the CLI:** `cli/teletext.mjs` with `--page`, `--all`, `--ascii` and `--no-color`. Mosaics are drawn as Unicode sextants, or `#` with `--ascii`. Each page ends with a status line of measured numbers.
+- **Task 14, deck generator:** `--deck out.json URL... [--max 19]`, plus `npm run build:decks`. A source that fails is skipped and reported. If every source fails, no file is written and the command exits 1, so a good deck is never replaced by an empty one.
+
+**The feeds and the deck**
+All three suggested feeds worked when I fetched them with `safeFetch`, so I used them: BBC World, The Hindu national and the HN front page. `web/decks/default.json` is 24,530 bytes and holds 43 frames. Page 100 is one subpage of 19 mixed headlines; 94 more stories were left out, and page 500 reports that count. The largest page is 877 bytes. Each feed's measured size is shown on page 500: 25,639, 43,780 and 16,644 bytes.
+
+**Property-test findings:** fast-check found no real bug in this run. The only counterexample (`["::ffff:ac18:0"]`) came from a mutation check: I deliberately broke one blocked range to confirm Property 15 catches it, then put the code back. The two CLI test failures along the way were wrong expectations in my tests, not code bugs.
+
+**Choices beyond the spec**
+- **More IPv6 forms blocked:** besides IPv4-mapped addresses, the guard also blocks NAT64 (`64:ff9b::/96`), 6to4 (`2002::/16`) and IPv4-compatible (`::/96`) addresses when the IPv4 address inside them is private.
+- **Error caching:** error responses send `Cache-Control: no-store`, so a timeout isn't cached for 5 minutes. Success responses use `public, max-age=300` as specified.
+- **Extra request checks:** a method other than GET or HEAD gets 405, and a URL over 2,048 characters gets `bad_url`.
+- **Missing Content-Type:** a response with no Content-Type header is accepted rather than refused.
+- **Status wording:** the CLI says "(document only)" rather than "(HTML only)", because RSS sources are XML.
+
+**Decision for you:** the deck shows each feed's own title as its label, for example "BBC News", "...| The Hindu" and "Hacker News: Front Page". That is source attribution inside page content, but product.md says no third-party trademarks in the UI. If that rule covers deck labels, the generator needs a way to set neutral labels such as "A world news site".

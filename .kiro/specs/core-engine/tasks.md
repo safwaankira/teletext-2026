@@ -53,29 +53,29 @@ Work one task at a time. Run `npm test` after each task. Mark a task `[x]` only 
 
 ## Compile function (`/netlify/functions/compile.mjs`)
 
-- [ ] 10. URL validation and SSRF address guard
+- [x] 10. URL validation and SSRF address guard
   - Pure exports `parseTarget(url)` (http/https only, no credentials, ports 80/443, blocked host names) and `isBlockedAddress(ip)` (all ranges in design.md, IPv4-mapped IPv6).
   - `test/compile.test.mjs`: examples for each range and scheme; P15.
   - _Requirements: 5.2_
 
-- [ ] 11. Guarded fetch
+- [x] 11. Guarded fetch
   - `safeFetch(url, deps)` using `node:http`/`node:https` with a custom `lookup` that refuses blocked addresses, manual redirects (max 3, each re-validated), 8 s overall deadline, 3 MB cap measured after content decoding (gzip, deflate, br), charset detection, content-type allow list. `deps` lets tests inject the resolver and a local test server.
   - Tests: redirect to a private address blocked, slow server times out, oversized body sets `truncated` with bytes = 3,145,728, gzip body measured after decoding, unsupported type refused.
   - _Requirements: 5.1, 5.2_
 
-- [ ] 12. Function handler
+- [x] 12. Function handler
   - Default export (Functions v2): read `?url=`, `safeFetch`, `compile`, JSON response; error table mapping to 400/403/415/502/504/500 with `{error:{code, message}}`; `Cache-Control: public, max-age=300`; no URL logging.
   - Tests: success shape (`source.url`, `source.bytes`, `pages[].num/rows/bytes`) and each error status, using injected deps.
   - _Requirements: 5.1, 5.2_
 
 ## CLI, decks and benchmark
 
-- [ ] 13. CLI print mode
+- [x] 13. CLI print mode
   - `cli/teletext.mjs URL [--page N] [--all]`: uses `safeFetch` and `compile`, prints frames in ANSI colour via `rowRuns` (double height shown as one row, mosaics as sextant characters with `#` fallback), plus page and source bytes.
   - Tests: ANSI rendering of a fixed frame; argument parsing.
   - _Requirements: 7.1 (prerequisite), 2.1_
 
-- [ ] 14. Deck generator
+- [x] 14. Deck generator
   - `--deck out.json URL [URL...] [--max 19]` writes a deck from several sources. Add `npm run build:decks` that builds `web/decks/default.json` from 3 public RSS feeds (a world news feed, an India news feed, a tech feed), and run it.
   - Tests: generator with injected fetch writes a valid deck with page 100 as one subpage of at most 19 headlines and `dropped` reported.
   - _Requirements: 6.1_
