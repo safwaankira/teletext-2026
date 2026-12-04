@@ -5,15 +5,19 @@ import { compile } from '../core/index.mjs';
 
 /**
  * Fetch each URL (sequentially, in order) and compile the ones that worked into one deck.
+ * `labels[i]`, when given, is the neutral name shown for urls[i] instead of the feed's own title.
  * Returns {deck, failures: [{url, code, message}]}. Throws when no source could be fetched.
  */
-export async function buildDeckFromUrls(urls, { fetch, now, max = 19 }) {
+export async function buildDeckFromUrls(urls, { fetch, now, max = 19, labels = [] }) {
   const sources = [];
   const failures = [];
-  for (const url of urls) {
+  for (const [i, url] of urls.entries()) {
     try {
       const p = await fetch(url);
-      sources.push({ url: p.url, text: p.text, contentType: p.contentType, bytes: p.bytes, truncated: p.truncated, fetchedAt: p.fetchedAt });
+      sources.push({
+        url: p.url, text: p.text, contentType: p.contentType, bytes: p.bytes, truncated: p.truncated, fetchedAt: p.fetchedAt,
+        label: labels[i],
+      });
     } catch (e) {
       failures.push({ url, code: e.code ?? 'internal', message: e.message });
     }

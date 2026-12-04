@@ -82,33 +82,44 @@ Work one task at a time. Run `npm test` after each task. Mark a task `[x]` only 
 
 ## Web UI (`/web`)
 
-- [ ] 15. Page shell and styles
+- [x] 15. Page shell and styles
   - `web/index.html` (grid container, status bar, Fastext buttons, keypad, Tune-in form, scanlines toggle, deck preload) and `web/style.css` (8-colour palette classes, double height, mosaic cells, visible focus, scaling to 375 px, scanlines at most 15% darkening and off by default).
   - Check: every colour pair used in the CSS chrome meets AA (list them in a comment with ratios).
   - _Requirements: 6.5_
 
-- [ ] 16. Navigation reducer and status formatter
+- [x] 16. Navigation reducer and status formatter
   - `web/nav.mjs`: pure `(state, event) -> state` for digit entry with ticking counter state, not-found after 1.5 s, subpage arrows, r/g/y/b via `links`; `formatStatus(page, source)`.
   - `test/nav.test.mjs`: typing 1-0-1 lands on 101, unknown page shows not-found and keeps the current page, arrows wrap subpages, each Fastext key follows `links`.
   - _Requirements: 6.2, 6.4_
 
-- [ ] 17. Renderer and app wiring
+- [x] 17. Renderer and app wiring
   - `web/render.mjs`: decoded frame to DOM via `rowRuns` (real text spans, mosaics `aria-hidden`, row 2 omitted under double height, live clock in cols 21-39, visually hidden page heading).
   - `web/app.mjs`: load `decks/default.json`, show page 100 at once, keyboard and button input through `nav.mjs`, ticking counter in the header while searching, built-in fallback page if the deck fails.
   - Check in a browser: page 100 shows on load, typing 101 flips, arrows and r/g/y/b work, no console errors.
+  - Result (Chrome, headless, local static server): page 100 visible 53 ms after navigation with one deck request; 1-0-1 lands on 101 after the counter ticks; arrows wrap 106/1-3; r/g/y/b and the on-screen buttons and keypad follow `links`; 345 shows "Page 345 not found" after 1.5 s and keeps the page; at 375 px the grid is 343 px wide with no horizontal scroll; no console errors. With the deck missing, the built-in page 100 shows (the only console entry is that 404).
+  - `web/core/` holds byte-exact copies of `core/attributes.mjs` and `core/encode.mjs` (`npm run sync:web`), because the site is published from `web/`; `test/web-core.test.mjs` fails if they drift.
   - _Requirements: 6.1, 6.2, 6.5_
 
-- [ ] 18. Tune-in
+- [x] 18. Tune-in
   - Form submit calls `/.netlify/functions/compile?url=...`, ticks the counter while waiting, loads the returned deck at page 100, maps `error.code` to a plain message in an `aria-live` status line, keeps the current deck on failure.
   - Check with `netlify dev`: a real public news URL compiles; `http://127.0.0.1/` is refused with the blocked-host message.
+  - Result: `netlify dev` (netlify-cli, `--offline --dir web --functions netlify/functions`) loaded the function but its proxy on port 8888 accepted connections and never answered, so the check ran in Chrome against a local server that serves `web/` and passes `/.netlify/functions/compile` to the function's default export (same handler, real `safeFetch`). `https://www.theguardian.com/international` compiled: 171 stories, source 1,563,083 bytes, page 100/1 911 bytes. `http://127.0.0.1/` showed "That address is on a private or local network, so it cannot be fetched." (403). An unknown host showed the DNS message (502) and kept the current deck. With a 1.5 s delay injected, the header counter ticked 105, 110, 115, 120 while waiting. Chrome logs the 403 and 502 responses as failed resource loads; there were no script errors. Re-run with `netlify dev` once `netlify.toml` exists (task 22).
+  - Tests: `test/tune.test.mjs` (address check, every function error code mapped, request through the real handler, offline, timeout, one request at a time).
   - _Requirements: 6.3_
 
-- [ ] 19. Byte size display
+- [x] 19. Byte size display
   - Status bar shows the current page's `bytes` and the source's `bytes` from the deck via `formatStatus` ("3 MB or more" when truncated, "HTML only" note). Updates on every page and subpage change.
+  - Done: pages carry `src`, so story and link pages show their own source; index and 500 show the measured total. The note reads "document only" (feeds are XML, not HTML). Checked in Chrome on 100, 101-103 and 115/1-3 against the deck file; `test/nav.test.mjs` walks every subpage of a compiled two-source deck.
   - _Requirements: 6.4_
 
-- [ ] 20. Accessibility pass
+- [x] 20. Accessibility pass
   - Keyboard-only walkthrough of every control, 375 px viewport, screen reader reads page text, focus order sensible, `prefers-reduced-motion` shortens the counter. Fix anything found and note the results in the task.
+  - Results (Chrome, headless, with axe-core 4 rules wcag2a/wcag2aa/wcag21aa/best-practice): no axe violations at 1280 px or 375 px.
+    - Keyboard: Tab order is skip link, Fastext red/green/yellow/blue, keypad 1-9, Prev sub, 0, Next sub, URL box, Tune in, Scanlines; every stop shows the 2 px yellow ring. The skip link moves focus to the screen, which then takes digits, arrows and r/g/y/b. Digits typed into the URL box stay in the box. Enter and Space activate buttons.
+    - Screen reader: checked through Chrome's accessibility tree, not with VoiceOver or NVDA. The region is named by the page heading ("Page 103: Tech news"), the body is real text, mosaics and the header and Fastext rows are hidden (the heading and buttons carry the same information), and the status line is readable.
+    - 375 px: no horizontal scroll, grid 343 px wide.
+    - Reduced motion: 103 landed 63 ms after typing; the counter stays still while searching.
+    - Fixed: the URL box, Tune in and Scanlines were 36-42 px tall, now at least 44 px. A search was silent for screen reader users until the page arrived; it now announces "Searching for page N".
   - _Requirements: 6.5_
 
 ## Benchmark and project checks

@@ -44,13 +44,16 @@ function sourceLines(src) {
 }
 
 /**
- * Build a deck from sources [{doc, url, bytes, truncated, fetchedAt}].
- * Returns {pages:[{num, sub, of, kind, frame}], links, dropped, truncatedPages, sources}.
+ * Build a deck from sources [{doc, url, bytes, truncated, fetchedAt, label?}].
+ * `label` is a neutral name chosen by the host (for example 'World news'); when given it
+ * replaces the document's own title on the index, story, link and sources pages.
+ * Returns {pages:[{num, sub, of, kind, frame, src?}], links, dropped, truncatedPages, sources}.
+ * `src` (story and link pages) is the index of the page's source in `sources`.
  */
 export function buildDeck(sources, { now, maxStories = MAX_STORIES } = {}) {
   const srcs = sources.map((s) => ({
     ...s,
-    label: s.doc.title || hostOf(s.url) || 'A news site',
+    label: (typeof s.label === 'string' && s.label.trim()) || s.doc.title || hostOf(s.url) || 'A news site',
     paged: 0,
     dropped: s.doc.dropped ?? 0,
     cut: 0,
@@ -70,8 +73,8 @@ export function buildDeck(sources, { now, maxStories = MAX_STORIES } = {}) {
   const pages = [];
   const links = {};
   const truncatedPages = [];
-  const add = (num, kind, frames, link) => {
-    frames.forEach((frame, i) => pages.push({ num, sub: i + 1, of: frames.length, kind, frame }));
+  const add = (num, kind, frames, link, src) => {
+    frames.forEach((frame, i) => pages.push({ num, sub: i + 1, of: frames.length, kind, frame, ...(src === undefined ? {} : { src }) }));
     links[String(num)] = { red: INDEX, ...link };
   };
   const first = n ? FIRST_STORY : INDEX;
@@ -92,7 +95,7 @@ export function buildDeck(sources, { now, maxStories = MAX_STORIES } = {}) {
     const num = FIRST_STORY + i;
     const { frames, droppedChars } = storyFrames(story, { num, label: srcs[si].label, now });
     if (droppedChars > 0) { truncatedPages.push({ num, droppedChars }); srcs[si].cut++; }
-    add(num, 'story', frames, { green: next(i), yellow: prev(i), blue: num + LINK_OFFSET });
+    add(num, 'story', frames, { green: next(i), yellow: prev(i), blue: num + LINK_OFFSET }, si);
   });
 
   // 500: sources.
@@ -109,7 +112,7 @@ export function buildDeck(sources, { now, maxStories = MAX_STORIES } = {}) {
     else body.push(...textLines('This story came without a link.'));
     body.push(blank, ...textLines(`From: ${srcs[si].label}`));
     const { frames } = buildFrames(body, { num, now, title: titleRow(srcs[si].label, ATTR.GREEN), fastext: FASTEXT.link });
-    add(num, 'link', frames, { green: next(i), yellow: FIRST_STORY + i, blue: SOURCES });
+    add(num, 'link', frames, { green: next(i), yellow: FIRST_STORY + i, blue: SOURCES }, si);
   });
 
   const dropped = srcs.reduce((sum, s) => sum + s.dropped, 0);

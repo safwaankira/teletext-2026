@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teletext 2026</title>
+  <meta name="description" content="Read any web page or news feed as 40 by 24 Teletext pages. Type a three digit page number to flip, just like a 1980s TV.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Teletext 2026">
+  <meta property="og:description" content="Any web page or news feed as small Teletext pages you flip by number.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6'%3E%3Crect width='6' height='6' fill='%23000'/%3E%3Crect x='1' y='1' width='2' height='2' fill='%23FFFF00'/%3E%3Crect x='3' y='3' width='2' height='2' fill='%2300FFFF'/%3E%3C/svg%3E">
+  <!-- The preloaded deck is a same-origin static file built ahead of time, fetched in parallel with the scripts. -->
+  <link rel="preload" href="decks/default.json" as="fetch" type="application/json" crossorigin="anonymous">
+  <link rel="modulepreload" href="app.mjs">
+  <link rel="modulepreload" href="render.mjs">
+  <link rel="modulepreload" href="nav.mjs">
+  <link rel="modulepreload" href="tune.mjs">
+  <link rel="modulepreload" href="core/attributes.mjs">
+  <link rel="modulepreload" href="core/encode.mjs">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip button-sm" href="#tv">Skip to the Teletext screen</a>
+
+  <header class="top">
+    <h1 class="title-2">Teletext 2026</h1>
+    <p class="caption-2 muted">Any web page or news feed as 40 by 24 Teletext pages.</p>
+  </header>
+
+  <main class="layout">
+    <section class="tv" id="tv" tabindex="-1" aria-labelledby="page-heading">
+      <h2 id="page-heading" class="vh">Teletext page 100</h2>
+      <div class="screen" id="screen" data-scanlines="off">
+        <div class="grid" id="grid" lang="en"></div>
+      </div>
+      <p class="status mono body-6" id="status">Loading page 100</p>
+      <p class="msg body-5" id="msg" role="status" aria-live="polite"></p>
+      <p class="vh" id="announce" aria-live="polite"></p>
+      <noscript><p class="msg body-5">Teletext 2026 needs JavaScript to draw and flip pages.</p></noscript>
+    </section>
+
+    <section class="controls" aria-label="Remote control">
+      <div class="fastext" role="group" aria-label="Fastext keys">
+        <button type="button" class="fx fx-red button-md" data-key="red" aria-keyshortcuts="r">Index</button>
+        <button type="button" class="fx fx-green button-md" data-key="green" aria-keyshortcuts="g">Next</button>
+        <button type="button" class="fx fx-yellow button-md" data-key="yellow" aria-keyshortcuts="y">Prev</button>
+        <button type="button" class="fx fx-blue button-md" data-key="blue" aria-keyshortcuts="b">Sources</button>
+      </div>
+
+      <div class="pad-wrap">
+        <p class="entry mono title-3" id="entry" aria-hidden="true">P<span>100</span></p>
+        <div class="keypad" role="group" aria-label="Page number keypad">
+          <button type="button" class="key button-lg" data-digit="1">1</button>
+          <button type="button" class="key button-lg" data-digit="2">2</button>
+          <button type="button" class="key button-lg" data-digit="3">3</button>
+          <button type="button" class="key button-lg" data-digit="4">4</button>
+          <button type="button" class="key button-lg" data-digit="5">5</button>
+          <button type="button" class="key button-lg" data-digit="6">6</button>
+          <button type="button" class="key button-lg" data-digit="7">7</button>
+          <button type="button" class="key button-lg" data-digit="8">8</button>
+          <button type="button" class="key button-lg" data-digit="9">9</button>
+          <button type="button" class="key button-sm" data-sub="-1" aria-keyshortcuts="ArrowLeft">Prev sub</button>
+          <button type="button" class="key button-lg" data-digit="0">0</button>
+          <button type="button" class="key button-sm" data-sub="1" aria-keyshortcuts="ArrowRight">Next sub</button>
+        </div>
+      </div>
+
+      <form class="tune" id="tune" novalidate>
+        <label class="title-4" for="tune-url">Tune in to a web page or feed</label>
+        <div class="tune-row">
+          <input class="body-3 mono" id="tune-url" name="url" type="url" inputmode="url" autocomplete="url"
+                 spellcheck="false" placeholder="https://" required aria-describedby="tune-hint">
+          <button type="submit" class="button-md" id="tune-go">Tune in</button>
+        </div>
+        <p class="caption-2 muted" id="tune-hint">A serverless function fetches the address and compiles it to Teletext. Nothing is stored.</p>
+      </form>
+
+      <div class="options">
+        <button type="button" class="toggle button-sm" id="scanlines" aria-pressed="false">Scanlines</button>
+      </div>
+
+      <div class="help">
+        <h2 class="title-4">Keys</h2>
+        <ul class="caption-2 muted">
+          <li>Type three digits, 100 to 899, to flip to a page.</li>
+          <li>Left and Right arrows move between subpages.</li>
+          <li>R, G, Y and B press the red, green, yellow and blue Fastext keys.</li>
+          <li>Escape clears a page number you started typing.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot caption-2 muted">
+    <p>Page bytes are the measured size of the encoded page on screen. Source bytes are the measured size of the original HTML or feed document only, without images, CSS, scripts or fonts.</p>
+    <p>No accounts, no cookies, nothing stored.</p>
+  </footer>
+</body>
+</html>

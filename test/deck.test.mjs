@@ -73,3 +73,36 @@ test('--deck skips a failing source and reports it; fails without writing when e
   assert.match(h2.err.at(-1), /no_sources/);
   await assert.rejects(readFile(path2));
 }));
+
+test('--label replaces each feed title with a neutral name; source URLs stay as plain text', () => withDir(async (dir) => {
+  const path = join(dir, 'd.json');
+  const h = harness();
+  const urls = Object.keys(FEEDS);
+  const args = ['--deck', path, ...urls, '--label', 'World news', '--label', 'India news', '--label', 'Tech news', '--max', '6'];
+  assert.equal(await run(args, h.io), 0, h.err.join('\n'));
+  const deck = JSON.parse(await readFile(path, 'utf8'));
+  assert.deepEqual(deck.sources.map((s) => s.title), ['World news', 'India news', 'Tech news']);
+  assert.deepEqual(deck.sources.map((s) => s.url), urls);
+  const text = (num) => deck.pages.filter((p) => p.num === num).map((p) => decodeFrame(p.rows).join('\n')).join('\n');
+  assert.match(decodeFrame(deck.pages.find((p) => p.num === 101).rows)[1], /World news/);
+  assert.match(decodeFrame(deck.pages.find((p) => p.num === 102).rows)[1], /India news/);
+  assert.match(text(503), /Tech news/);
+  assert.match(text(503), /https:\/\/tech\.example\/1/);
+  const sources = text(500);
+  for (const u of urls) assert.ok(sources.includes(u), `page 500 shows ${u}`);
+  // Feed titles appear nowhere outside story content (the story headlines carry "World story 1" etc).
+  for (const p of deck.pages) {
+    const rows = decodeFrame(p.rows);
+    assert.ok(!/^.{2}(World|India|Tech) {20}/.test(rows[1]), `row 1 of ${p.num} uses the label`);
+  }
+  assert.ok(!/\bTech\b(?! (news|story))/.test(sources.replace(/https:\S+/g, '')), 'page 500 uses labels, not feed titles');
+}));
+
+test('labels stay matched to their URL when a source fails', () => withDir(async (dir) => {
+  const path = join(dir, 'd.json');
+  const h = harness();
+  const args = ['--deck', path, 'https://gone.example/rss', 'https://tech.example/rss', '--label', 'Gone news', '--label', 'Tech news'];
+  assert.equal(await run(args, h.io), 0);
+  const deck = JSON.parse(await readFile(path, 'utf8'));
+  assert.deepEqual(deck.sources.map((s) => s.title), ['Tech news']);
+}));

@@ -114,12 +114,14 @@ Deck = {
   version: 1,
   source:  { url, bytes, truncated, fetchedAt },   // first or only source
   sources: [{ url, bytes, truncated, fetchedAt, title }],
-  pages: [{ num, sub, of, kind, rows: [24 encoded row strings], bytes }],
+  pages: [{ num, sub, of, kind, rows: [24 encoded row strings], bytes, src? }],  // src: index into sources (story and link pages)
   links: { "101": { red: 100, green: 102, yellow: 119, blue: 501 }, ... },
   dropped: number,
   truncatedPages: [{ num, droppedChars }]
 }
 ```
+
+`sources[].title` is the source's neutral label when the host passes one (`compile([{..., label}])`, the deck generator's `--label`, for example `World news`), so preloaded decks never show a feed's brand name; the source URL stays on pages 500 and 501-899 as plain text. Otherwise it is the document title.
 
 This is a superset of the shape in `tech.md` (`{source:{url,bytes}, pages:[{num, rows, bytes}]}`). `pages` is sorted by `num`, then `sub`. `sub` is 1-based; `of` is the subpage count of that page number.
 
@@ -319,7 +321,7 @@ Privacy: the function stores nothing and logs only status codes and durations, n
 - Scaling: cell width `min(calc((100vw - 16px) / 40), ...)`; at 375 px wide a cell is about 8.9 px. Pinch zoom stays enabled.
 - Input: digits `0-9` build a 3-digit entry shown in the header while the counter ticks through numbers; `ArrowLeft`/`ArrowRight` change subpage; `r g y b` keys trigger Fastext; on-screen Fastext buttons and a numeric keypad for touch. All controls are native buttons with visible focus.
 - Tune-in: a labelled form with a URL input and submit button; calls `/.netlify/functions/compile?url=...`, shows the ticking counter while waiting, loads the returned deck at page 100.
-- Status bar under the grid, built by the pure `formatStatus` in `web/nav.mjs`: for example `Page 312 bytes | Source 1,204,553 bytes (HTML only)`, using the deck's measured numbers as they are.
+- Status bar under the grid, built by the pure `formatStatus` in `web/nav.mjs`: for example `Page 312 bytes | Source 1,204,553 bytes (document only)`, using the deck's measured numbers as they are. Story and link pages show their own source (`page.src`); the index and sources pages of a multi-source deck show the total, for example `3 sources 86,783 bytes (documents only)`. The note says "document only" rather than "HTML only" because preloaded decks come from RSS feeds, which are XML.
 - `web/nav.mjs` is a pure reducer `(state, event) -> state` for digits, subpages, Fastext and not-found handling, so keyboard behaviour is unit-tested without a browser.
 - Load: `index.html` preloads `decks/default.json` (`<link rel="preload" as="fetch">`), a same-origin static file built ahead of time, so page 100 renders without waiting on any third-party network call.
 

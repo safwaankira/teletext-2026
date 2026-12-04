@@ -20,7 +20,9 @@ test('compile returns the Deck JSON shape with measured bytes', () => {
   assert.deepEqual(deck.sources, [deck.source]);
   assert.deepEqual(deck.pages.map((p) => p.num), [100, 101, 102, 500, 501, 502]);
   for (const p of deck.pages) {
-    assert.deepEqual(Object.keys(p), ['num', 'sub', 'of', 'kind', 'rows', 'bytes']);
+    const perSource = p.kind === 'story' || p.kind === 'link';
+    assert.deepEqual(Object.keys(p), ['num', 'sub', 'of', 'kind', 'rows', 'bytes', ...(perSource ? ['src'] : [])]);
+    if (perSource) assert.equal(p.src, 0);
     assert.equal(p.rows.length, 24);
     assert.equal(p.bytes, Buffer.byteLength(p.rows.join('\n')));
     assert.ok(p.bytes < 2048);
@@ -63,4 +65,31 @@ test('Property 9 (Req 4.2): each deck page bytes equals the measured length of i
       assert.ok(measured <= 2048, `${measured} bytes on ${p.num}/${p.sub}`);
     }
   }), RUNS);
+});
+
+test('a source label replaces the document title and is normalised to G0', () => {
+  const deck = compile([{ url: 'https://news.example.org/', text: HTML, label: '  Caf\u00e9 \u2014 news  ' }], { now: NOW });
+  assert.equal(deck.source.title, 'Cafe - news');
+  assert.equal(decodeFrame(deck.pages.find((p) => p.num === 101).rows)[1].slice(2).trimEnd(), 'Cafe - news');
+  assert.equal(deck.source.url, 'https://news.example.org/');
+  const blank = compile([{ url: 'https://news.example.org/', text: HTML, label: '' }], { now: NOW });
+  assert.equal(blank.source.title, 'A news site', 'an empty label falls back to the document title');
+});
+
+test('story and link pages name their source by index, across interleaved sources', () => {
+  const feed = (name, n) => `<rss version="2.0"><channel><title>${name}</title>${
+    Array.from({ length: n }, (_, i) => `<item><title>${name} ${i}</title><description>t</description></item>`).join('')}</channel></rss>`;
+  const deck = compile([
+    { url: 'https://a.example/', text: feed('Alpha', 3), bytes: 111 },
+    { url: 'https://b.example/', text: feed('Beta', 1), bytes: 222 },
+  ], { now: NOW });
+  const src = (num) => deck.pages.find((p) => p.num === num).src;
+  // Round robin: Alpha 0, Beta 0, Alpha 1, Alpha 2.
+  assert.deepEqual([101, 102, 103, 104].map(src), [0, 1, 0, 0]);
+  assert.deepEqual([501, 502, 503, 504].map(src), [0, 1, 0, 0]);
+  assert.equal(src(100), undefined);
+  assert.equal(src(500), undefined);
+  for (const p of deck.pages.filter((q) => q.src !== undefined)) {
+    assert.match(decodeFrame(p.rows)[1], new RegExp(deck.sources[p.src].title));
+  }
 });

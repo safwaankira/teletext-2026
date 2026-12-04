@@ -54,12 +54,15 @@ test('parseArgs: print mode, deck mode and errors', () => {
     { mode: 'print', url: 'https://e.example/', all: false, page: 101, ascii: true, color: false });
   assert.equal(parseArgs(['--all', 'https://e.example/']).all, true);
   assert.deepEqual(parseArgs(['--deck', 'out.json', 'https://a.example/', 'https://b.example/', '--max', '12']),
-    { mode: 'deck', out: 'out.json', urls: ['https://a.example/', 'https://b.example/'], max: 12 });
+    { mode: 'deck', out: 'out.json', urls: ['https://a.example/', 'https://b.example/'], max: 12, labels: [] });
+  assert.deepEqual(parseArgs(['--deck', 'o.json', 'https://a.example/', '--label', 'World news', 'https://b.example/', '--label', 'Tech news']).labels,
+    ['World news', 'Tech news']);
   assert.equal(parseArgs(['--deck', 'o.json', 'https://a.example/']).max, 19);
   assert.deepEqual(parseArgs(['-h']), { mode: 'help' });
   for (const bad of [[], ['--page', '101'], ['u', '--page', '99'], ['u', '--page', '900'], ['u', '--page', 'abc'],
     ['u', '--page', '101', '--all'], ['a', 'b'], ['u', '--max', '5'], ['--deck', 'o.json', 'u', '--max', '0'],
-    ['--deck', 'o.json', 'u', '--page', '101'], ['u', '--bogus']]) {
+    ['--deck', 'o.json', 'u', '--page', '101'], ['u', '--bogus'], ['u', '--label', 'X'],
+    ['--deck', 'o.json', 'a', 'b', '--label', 'Only one'], ['--deck', 'o.json', 'a', '--label', ' ']]) {
     assert.throws(() => parseArgs(bad), UsageError, bad.join(' '));
   }
 });

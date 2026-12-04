@@ -25,7 +25,7 @@ async function printMode(opts, { fetch, now, out }) {
 }
 
 async function deckMode(opts, { fetch, now, out, err, write }) {
-  const { deck, failures } = await buildDeckFromUrls(opts.urls, { fetch, now: now(), max: opts.max });
+  const { deck, failures } = await buildDeckFromUrls(opts.urls, { fetch, now: now(), max: opts.max, labels: opts.labels });
   for (const f of failures) err(`teletext: skipped ${f.url}: ${f.code}: ${f.message}`);
   const bytes = await write(opts.out, deck);
   for (const line of deckSummary(opts.out, deck, bytes)) out(line);
