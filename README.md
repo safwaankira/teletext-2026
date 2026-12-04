@@ -4,6 +4,8 @@ Paste any web page or RSS feed and get it back as Teletext pages: 40 columns, 24
 
 Live: https://teletext-2026.netlify.app (answered with status 200 on 2026-12-04)
 
+Demo video (69 s): https://youtu.be/Nb8ZQwnD3-I
+
 ## Try it in 10 seconds
 
 1. Open https://teletext-2026.netlify.app. It opens on page 100, the index, with headlines from three preloaded feeds (world news, India news, tech news). Page 100 renders from a small same-origin deck preloaded with the page, with no wait on outside sites. The deck is a static file built at deploy time, so the headlines are refreshed on each deploy, not continuously.
@@ -79,7 +81,7 @@ Details:
 - Hooks in `.kiro/hooks/`: run tests when `core/`, the function or `netlify/lib/` changes, check colour contrast when a CSS or HTML file in `web/` changes, and run the claims check when this README or the bench results change. These are IDE hooks; in the headless CLI runs, the necromancer agent hooks above did that job.
 - MCP: the `fetch` server (`uvx mcp-server-fetch`) is configured in `.kiro/settings/mcp.json` and in the necromancer agent. The logs do not show it being called; the feeds and the benchmark were fetched through the app's own `safeFetch`.
 - Property-based tests: 15 correctness properties from `design.md`, written with fast-check at 200 runs each (for example: encode then decode returns the identical frame, every page is at most 2,048 bytes, every SSRF-blocked range stays blocked, and the body text across all story pages equals the extracted text for any deck where no story hits the 99-subpage cap). The logs report that no property found a real bug. An RSS fixture test did catch one: a double-escaped summary left a literal `<p>` in the text. A deliberate mutation check confirmed that the SSRF property catches a broken range.
-- Logs: every Kiro run is saved in `kiro-logs/`: `01-spec.log`, `02-build-core.log`, `03-build-function-cli.log`, `04-build-web-ui.log`, `05-benchmark.log`, `06-readme.log`, `07-gravedigger.log` (the review), `08-fix-audit.log` (the fixes for it), `09-fix-fastext-wrap.log` (Fastext labels kept on one line) and `10-readme-refresh.log` (this README update).
+- Logs: every Kiro run is saved in `kiro-logs/`: `01-spec.log`, `02-build-core.log`, `03-build-function-cli.log`, `04-build-web-ui.log`, `05-benchmark.log`, `06-readme.log`, `07-gravedigger.log` (the review), `08-fix-audit.log` (the fixes for it), `09-fix-fastext-wrap.log` (Fastext labels kept on one line), `10-readme-refresh.log` (a README update) and `11-readme-demo-link.log` (the demo video link).
 
 ## Known limits
 

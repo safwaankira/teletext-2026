@@ -1,0 +1,21 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Missing comma after the 09 entry; fixing it.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+I updated `README.md`, and both checks pass: `npm test` (153 of 153) and `npm run claims` (OK).
+
+- **Demo link:** "Demo video (69 s): https://youtu.be/Nb8ZQwnD3-I" now sits right under the Live link. I put a blank line between them so they show as two separate lines on GitHub. Without it, Markdown would join them into one line.
+- **Logs list:** `11-readme-demo-link.log` is now in the Kiro logs list, labelled "the demo video link". I changed the label on `10-readme-refresh.log` from "this README update" to "a README update", since it is no longer the latest one.
+
+I didn't create any temporary files. `kiro-logs/11-readme-demo-link.log` is still untracked in git, as it was when the session started.
