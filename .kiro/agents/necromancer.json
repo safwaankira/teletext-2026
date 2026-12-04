@@ -24,22 +24,66 @@
     "file://.kiro/specs/**/*.md",
     "file://README.md"
   ],
-  "hooks": {
-    "agentSpawn": [
-      {
+  "hooks": [
+    {
+      "name": "agentSpawn-0",
+      "trigger": "agentSpawn",
+      "action": {
+        "type": "command",
         "command": "git status --short; sed -n '1,200p' .kiro/specs/core-engine/tasks.md 2>/dev/null || true"
-      }
-    ],
-    "postToolUse": [
-      {
-        "matcher": "fs_write",
+      },
+      "timeout": 10
+    },
+    {
+      "name": "postToolUse-0",
+      "trigger": "postToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
         "command": "npm test --silent 2>&1 | tail -n 25"
-      }
-    ],
-    "stop": [
-      {
+      },
+      "timeout": 10
+    },
+    {
+      "name": "stop-0",
+      "trigger": "stop",
+      "action": {
+        "type": "command",
         "command": "npm test --silent 2>&1 | tail -n 5; node scripts/claims-check.mjs 2>&1 | tail -n 10 || true"
+      },
+      "timeout": 10
+    }
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "fetch/*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
       }
     ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:fc653ccba780a919bdb6526c008d7d3f6806b6ccb3342e18f8b9d6336fa2f21e",
+    "source": "sha256:cc20a9fc15ff1cd4ada8a752b9e81b76bc5bc9612421e62f7d1398c0f3a8df6a"
   }
 }
