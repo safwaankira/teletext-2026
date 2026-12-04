@@ -1,0 +1,136 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the real benchmark run.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Update tests: add a zero-story site to the stub and adjust summary expectations.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now `netlify.toml` and the `claims` / `bench` scripts.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+I've finished tasks 21 and 22 and marked both `[x]` in tasks.md. `npm test` passes all 153 tests, and `npm run claims` reports OK.
+
+**Task 21: benchmark.** I ran `node cli/teletext.mjs --bench bench-sites.txt` against the live sites today (2026-12-04, Node v22.23.1). It wrote `bench/results.json` and `bench/README.md`. Of the 10 listed sites, 8 were fetched and compiled, and 2 failed and are listed as failures.
+
+| Site | Source HTML bytes | Teletext bytes (100/1 + first 5 stories) | Ratio |
+|---|---:|---:|---:|
+| bbc.com/news | 367,036 | 2,594 | 141.5x |
+| thehindu.com | 367,451 | 3,795 | 96.8x |
+| indianexpress.com | 768,408 | 2,004 | 383.4x |
+| ndtv.com | 1,285,090 | 2,509 | 512.2x |
+| theguardian.com/international | 1,563,486 | 2,038 | 767.2x |
+| news.ycombinator.com | 32,535 | 202 | n/a |
+| timesofindia.indiatimes.com | 1,502,090 | 14,451 | 103.9x |
+| aljazeera.com | 455,705 | 2,121 | 214.9x |
+
+- **Failures:** reuters.com answered 401 and apnews.com answered 403. Both are recorded with the error code `upstream_status`.
+- **Headline:** over the 7 sites with readable stories, the median ratio is 214.9x. Together those sites are 6,309,266 source bytes against 29,512 Teletext bytes, a ratio of 213.8x.
+- **Caveat:** both files carry the note that source bytes count the HTML document only, not images, CSS, JS or fonts, so the real saving is larger.
+- **Hacker News:** the engine found no readable story on news.ycombinator.com, because its markup has no headings or paragraphs. Its deck is just an index page saying so. I recorded it with no ratio and left it out of the median and totals, since a ratio against an empty index would overstate the result.
+
+The code is in `cli/bench.mjs`, wired into `--bench` in the CLI, with `npm run bench` and `test/bench.test.mjs`.
+
+**Task 22: claims check and deploy config.**
+- **`scripts/claims-check.mjs`** (`npm run claims`) fails if `bench/README.md` has been edited by hand. In `README.md` it checks numbers in two ways:
+  - A number followed by a tag like `<!-- bench:summary.medianRatio -->` must equal that exact value in `results.json`.
+  - On benchmark lines (under a heading mentioning "bench", or any line saying bench or ratio), a number with a comma or decimal point, or followed by x, times, bytes or %, must match a number in `results.json`.
+- **`README.md` doesn't exist yet**, so the check currently covers `bench/README.md` only. When the README is written, the safest way to cite the headline is with the tag.
+- **`netlify.toml`** publishes `web`, serves functions from `netlify/functions`, and runs `npm run build:decks` as the build command. That means each deploy fetches the three RSS feeds.
+- **Tests** are in `test/claims.test.mjs`: matching numbers pass, changed numbers fail, and it confirms the `netlify.toml` settings.
+
+Task 18's note asked for a re-run with `netlify dev` once `netlify.toml` exists. I couldn't do that because netlify-cli isn't installed here. I didn't commit anything, and I left `kiro-logs/05-benchmark.log` untouched.

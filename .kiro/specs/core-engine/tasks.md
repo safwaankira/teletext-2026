@@ -124,13 +124,15 @@ Work one task at a time. Run `npm test` after each task. Mark a task `[x]` only 
 
 ## Benchmark and project checks
 
-- [ ] 21. Benchmark run
+- [x] 21. Benchmark run
   - `--bench bench-sites.txt` writes `bench/results.json` (ISO date, Node version, per site `sourceBytes`, `teletextBytes` for 100/1 plus all subpages of the first 5 stories, `storiesCounted`, `ratio`, failures with error codes, the HTML-only note) and generates `bench/README.md` from it. Run it against the real list.
   - Tests: bench over a stub list with injected fetch produces the documented shape, including a failure entry.
+  - Done: `cli/bench.mjs`, `npm run bench`, `test/bench.test.mjs`. Run on 2026-12-04 (Node v22.23.1) over the 10 listed sites: 8 fetched, 2 failed (`upstream_status`: one answered 401, one 403). One fetched site gave no readable story (its markup has no h1-h3 or p blocks), so its deck is only an index; it is recorded with `ratio: null` and left out of the summary, because a ratio against an empty index would flatter the engine. `summary` covers the other 7. All numbers are in `bench/results.json`; none are copied here.
   - _Requirements: 7.1_
 
-- [ ] 22. Claims check and deploy config
+- [x] 22. Claims check and deploy config
   - `scripts/claims-check.mjs`: finds numbers in `README.md` that refer to benchmark results and compares them with `bench/results.json`; non-zero exit on mismatch. Add `npm run claims`.
   - `netlify.toml`: publish `web`, functions `netlify/functions`, build command runs `npm run build:decks`.
   - Tests: `test/claims.test.mjs` passes on matching numbers and fails on a changed one.
+  - Done: a README number is checked when it is tagged with `<!-- bench:PATH -->` (must equal that value) or when it sits on a benchmark line (heading mentioning "bench", or a line saying bench or ratio) and is written with a comma or decimal, or followed by x, times, bytes or %: it must equal a number in `results.json`. Inline code and lines marked `<!-- claims:skip -->` are ignored. It also fails if `bench/README.md` differs from what the generator makes from `results.json`. With no `README.md` yet it checks `bench/README.md` only. `netlify dev` was not re-run for task 18: netlify-cli is not installed in this environment.
   - _Requirements: 7.1_

@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-04T17:38:50.927Z",
+  "node": "v22.23.1",
+  "note": "sourceBytes counts the HTML document only, not images, CSS, JS or fonts",
+  "method": {
+    "storiesCounted": 5,
+    "ratio": "sourceBytes / teletextBytes, rounded to one decimal"
+  },
+  "sites": [
+    {
+      "url": "https://www.bbc.com/news",
+      "finalUrl": "https://www.bbc.com/news",
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-04T17:38:49.011Z",
+      "sourceBytes": 367036,
+      "truncated": false,
+      "teletextBytes": 2594,
+      "teletextFrames": 6,
+      "storiesCounted": 5,
+      "storiesTotal": 52,
+      "ratio": 141.5
+    },
+    {
+      "url": "https://www.thehindu.com/",
+      "finalUrl": "https://www.thehindu.com/",
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-04T17:38:49.104Z",
+      "sourceBytes": 367451,
+      "truncated": false,
+      "teletextBytes": 3795,
+      "teletextFrames": 8,
+      "storiesCounted": 5,
+      "storiesTotal": 116,
+      "ratio": 96.8
+    },
+    {
+      "url": "https://indianexpress.com/",
+      "finalUrl": "https://indianexpress.com/",
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-04T17:38:49.200Z",
+      "sourceBytes": 768408,
+      "truncated": false,
+      "teletextBytes": 2004,
+      "teletextFrames": 6,
+      "storiesCounted": 5,
+      "storiesTotal": 205,
+      "ratio": 383.4
+    },
+    {
+      "url": "https://www.ndtv.com/",
+      "finalUrl": "https://www.ndtv.com/",
+      "contentType": "text/html",
+      "fetchedAt": "2026-12-04T17:38:49.351Z",
+      "sourceBytes": 1285090,
+      "truncated": false,
+      "teletextBytes": 2509,
+      "teletextFrames": 6,
+      "storiesCounted": 5,
+      "storiesTotal": 110,
+      "ratio": 512.2
+    },
+    {
+      "url": "https://www.theguardian.com/international",
+      "finalUrl": "https://www.theguardian.com/international",
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-04T17:38:49.421Z",
+      "sourceBytes": 1563486,
+      "truncated": false,
+      "teletextBytes": 2038,
+      "teletextFrames": 6,
+      "storiesCounted": 5,
+      "storiesTotal": 171,
+      "ratio": 767.2
+    },
+    {
+      "url": "https://news.ycombinator.com/",
+      "finalUrl": "https://news.ycombinator.com/",
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-04T17:38:50.271Z",
+      "sourceBytes": 32535,
+      "truncated": false,
+      "teletextBytes": 202,
+      "teletextFrames": 1,
+      "storiesCounted": 0,
+      "storiesTotal": 0,
+      "ratio": null
+    },
+    {
+      "url": "https://timesofindia.indiatimes.com/",
+      "finalUrl": "https://timesofindia.indiatimes.com/",
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-04T17:38:50.680Z",
+      "sourceBytes": 1502090,
+      "truncated": false,
+      "teletextBytes": 14451,
+      "teletextFrames": 19,
+      "storiesCounted": 5,
+      "storiesTotal": 55,
+      "ratio": 103.9
+    },
+    {
+      "url": "https://www.aljazeera.com/",
+      "finalUrl": "https://www.aljazeera.com/",
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-04T17:38:50.824Z",
+      "sourceBytes": 455705,
+      "truncated": false,
+      "teletextBytes": 2121,
+      "teletextFrames": 6,
+      "storiesCounted": 5,
+      "storiesTotal": 33,
+      "ratio": 214.9
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://www.reuters.com/",
+      "code": "upstream_status",
+      "message": "The site answered with status 401."
+    },
+    {
+      "url": "https://apnews.com/",
+      "code": "upstream_status",
+      "message": "The site answered with status 403."
+    }
+  ],
+  "summary": {
+    "sitesListed": 10,
+    "sitesMeasured": 8,
+    "sitesFailed": 2,
+    "sitesInSummary": 7,
+    "totalSourceBytes": 6309266,
+    "totalTeletextBytes": 29512,
+    "overallRatio": 213.8,
+    "medianRatio": 214.9,
+    "minRatio": 96.8,
+    "maxRatio": 767.2
+  }
+}

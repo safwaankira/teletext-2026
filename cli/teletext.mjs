@@ -7,6 +7,8 @@ import { safeFetch } from '../netlify/lib/fetch.mjs';
 import { parseArgs, UsageError, USAGE } from './args.mjs';
 import { renderFrame, statusLine } from './ansi.mjs';
 import { buildDeckFromUrls, writeDeck, deckSummary } from './deck.mjs';
+import { readFile } from 'node:fs/promises';
+import { parseSiteList, runBench, writeBench } from './bench.mjs';
 
 const sourceOf = (page) => ({
   url: page.url, text: page.text, contentType: page.contentType,
@@ -31,14 +33,25 @@ async function deckMode(opts, { fetch, now, out, err, write }) {
   for (const line of deckSummary(opts.out, deck, bytes)) out(line);
 }
 
+async function benchMode(opts, { fetch, now, out, err, read, writeResults, benchDir }) {
+  const urls = parseSiteList(await read(opts.file));
+  if (!urls.length) throw new UsageError(`${opts.file} lists no URLs`);
+  const results = await runBench(urls, { fetch, now, nodeVersion: process.version });
+  for (const f of results.failures) err(`teletext: failed ${f.url}: ${f.code}: ${f.message}`);
+  await writeResults(benchDir, results);
+  for (const x of results.sites) out(`${x.url}: ${x.sourceBytes} source bytes, ${x.teletextBytes} Teletext bytes, ratio ${x.ratio ?? 'n/a (no readable story)'}`);
+  out(`Wrote ${benchDir}/results.json and ${benchDir}/README.md: ${results.sites.length} measured, ${results.failures.length} failed`);
+}
+
 /**
- * Run the CLI. Returns the exit code. `io` (tests): fetch(url), now(), out(line), err(line), env, write(path, deck).
+ * Run the CLI. Returns the exit code. `io` (tests): fetch(url), now(), out(line), err(line), env, write(path, deck),
+ * read(path) -> text, writeResults(dir, results), benchDir.
  */
 export async function run(argv, io = {}) {
   const {
     fetch = (u) => safeFetch(u), now = Date.now, env = process.env,
     out = (l) => process.stdout.write(l + '\n'), err = (l) => process.stderr.write(l + '\n'),
-    write = writeDeck,
+    write = writeDeck, read = (p) => readFile(p, 'utf8'), writeResults = writeBench, benchDir = 'bench',
   } = io;
   let opts;
   try {
@@ -52,6 +65,7 @@ export async function run(argv, io = {}) {
   if (env.NO_COLOR) opts.color = false;
   try {
     if (opts.mode === 'deck') await deckMode(opts, { fetch, now, out, err, write });
+    else if (opts.mode === 'bench') await benchMode(opts, { fetch, now, out, err, read, writeResults, benchDir });
     else await printMode(opts, { fetch, now, out });
     return 0;
   } catch (e) {

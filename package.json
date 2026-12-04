@@ -6,7 +6,9 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.mjs\"",
     "build:decks": "node cli/teletext.mjs --deck web/decks/default.json https://feeds.bbci.co.uk/news/world/rss.xml --label \"World news\" https://www.thehindu.com/news/national/feeder/default.rss --label \"India news\" https://hnrss.org/frontpage --label \"Tech news\" --max 19",
-    "sync:web": "node scripts/sync-web-core.mjs"
+    "sync:web": "node scripts/sync-web-core.mjs",
+    "bench": "node cli/teletext.mjs --bench bench-sites.txt",
+    "claims": "node scripts/claims-check.mjs"
   },
   "keywords": [],
   "author": "",

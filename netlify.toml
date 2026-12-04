@@ -1,0 +1,8 @@
+# Netlify: the site is published from web/, the compile function lives in netlify/functions/.
+[build]
+  publish = "web"
+  functions = "netlify/functions"
+  command = "npm run build:decks"
+
+[functions]
+  node_bundler = "esbuild"
