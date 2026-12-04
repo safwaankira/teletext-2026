@@ -4,49 +4,49 @@ Work one task at a time. Run `npm test` after each task. Mark a task `[x]` only 
 
 ## Core engine (`/core`, pure)
 
-- [ ] 1. Test setup and colour/attribute model
+- [x] 1. Test setup and colour/attribute model
   - Change the `test` script in `package.json` to `node --test "test/**/*.test.mjs"` (Node 22 rejects a bare directory).
   - Create `test/arbitraries.mjs` with the shared generators listed in design.md (`g0Char`, `g0Word`, `longWord`, `g0Text`, `story`, `doc`, `anyFrame`, `messyText`). `story` and `doc` stay as plain data for now.
   - Create `core/attributes.mjs`: `ATTR` constants, `PALETTE` (hex + luminance), `contrast(a, b)`, `rowRuns(row)` with set-at/set-after semantics for the codes in the attribute table.
   - `test/attributes.test.mjs`: palette contrast values match the design table to 2 decimals; blue on black fails, white on blue passes; `rowRuns` examples for alpha colour, new background, double height, mosaic and hold mosaics.
   - _Requirements: 2.1, 6.5_
 
-- [ ] 2. Frame encoding
+- [x] 2. Frame encoding
   - `core/encode.mjs`: `encodeFrame`, `encodeRows`, `decodeFrame` (throws `TypeError` with position on malformed input), `frameBytes`.
   - `test/encode.test.mjs`: escape table examples, exact encoded form of a known frame, decode error cases, P8 (round trip over `anyFrame`), P9 (any frame encodes to at most 2048 bytes).
   - _Requirements: 4.1, 4.2_
 
-- [ ] 3. Text normalisation
+- [x] 3. Text normalisation
   - In `core/extract.mjs`: `decodeEntities` (numeric + named table), `toG0` (fixed map, NFKD, strip marks, `?` per leftover code point, controls to space), `norm`.
   - `test/extract.test.mjs`: entity and transliteration examples (curly quotes, dashes, accents, `ß`, emoji to one `?`), P11 for `toG0` and `norm` (output alphabet, idempotence) over `messyText`.
   - _Requirements: 1.3_
 
-- [ ] 4. HTML extraction
+- [x] 4. HTML extraction
   - Tolerant tokenizer and `extractHtml(text, {url})` producing a `Doc`: dropped subtrees, `hidden`/`aria-hidden`/`role=navigation`, title fallback chain, headlines h1-h3 (h4-h6 inside `<article>`), `p/li/blockquote` text with the `<main>`/`<article>` restriction, link resolution, de-duplication counted in `dropped`.
   - Tests: fixtures proving script, style, nav, footer, aside and form text never appears; heading/paragraph grouping; relative link resolution and `javascript:` links dropped; P11 extended to `extract` on arbitrary HTML-like input (never throws, clean output).
   - _Requirements: 1.1, 1.3_
 
-- [ ] 5. Feed extraction and format detection
+- [x] 5. Feed extraction and format detection
   - `extractFeed` for RSS 2.0, RSS 1.0 and Atom; `extract(text, {url, contentType})` dispatcher with the detection rules from design.md; double-escaped summaries.
   - Tests: one fixture per feed format; detection with and without `contentType`; P14 (generated items rendered to RSS and Atom come back in order).
   - _Requirements: 1.2, 1.3_
 
-- [ ] 6. Word wrap
+- [x] 6. Word wrap
   - `core/layout.mjs`: `wrap(text, width = 39)` returning `{text, cont}` rows, with 38-character chunks for words of 40 or more characters.
   - Tests: 39-character word kept whole, 100-character word split 38/38/24, long word starts on a fresh row; P3 over `g0Text`.
   - _Requirements: 2.3, 2.1_
 
-- [ ] 7. Frame builders and body text reader
+- [x] 7. Frame builders and body text reader
   - `headerRow(num, now)`, `fastextRow(labels)`, `storyFrames(story, {num, label, now})` (rows 1-2 double height, body rows 3-21, row 22 status, 99-subpage limit with `droppedChars`), `bodyText(frames)`.
   - Tests: header for a fixed `now` equals the template exactly; truncation at 99 subpages is reported; P2, P4, P13.
   - _Requirements: 2.1, 2.2, 2.4, 4.3_
 
-- [ ] 8. Page numbering, index, link pages, link map
+- [x] 8. Page numbering, index, link pages, link map
   - `core/pages.mjs`: `buildDeck(sources, {now, maxStories})` with the number plan (100, 101-499, 500, 501-899), index subpages of 19 with 35-cell headlines, link pages, sources page 500 (dropped and truncated counts), round-robin interleave across sources, Fastext link map per kind, empty-doc index message.
   - Tests: examples for 0, 1, 19, 20 and 400 stories and 3 sources; P1, P5, P6 (0-450 stories), P7, P10.
   - _Requirements: 3.1, 3.2, 3.3, 2.1, 4.3_
 
-- [ ] 9. Compile entry point and deck-level checks
+- [x] 9. Compile entry point and deck-level checks
   - `core/index.mjs`: `compile(sources, {now, maxStories})` returning the Deck JSON shape from design.md, with `bytes` measured from the encoded rows.
   - Tests: P9 deck part (each page's `bytes` equals the measured length of its encoded rows), P8 over deck frames, P12 (contrast of every displayed non-space cell is at least 4.5).
   - _Requirements: 5.1, 4.2, 6.5_

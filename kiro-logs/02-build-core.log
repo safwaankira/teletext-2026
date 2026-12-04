@@ -1,0 +1,235 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Inspect workspace state
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read task notes and repo metadata
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read configured hooks and agent
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Starting with task 1: test script, shared generators, and the attribute model.
+[tool] Set the test script to the glob form
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] Run the test suite for task 1
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+Task 1 is green. Marking it and moving to task 2 (encoding).
+[tool] Mark task 1 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run tests for task 2
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 2 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Task 3: text normalisation. I'll keep the entity table and G0 map in a small `core/text.mjs` and re-export them from `extract.mjs` so the file stays small.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run tests for task 3
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 3 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Tidy p-closing rule and add extract entry
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run tests for task 4
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+All green. Let me fix a clumsy expected value in the grouping test and sanity-check that the HTML-like generator produces non-trivial docs.
+[tool] Fix test expectation and sample generator output
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Sample generator output for non-trivial docs
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Only about one story per seven inputs. I'll add plain words to the generator so the property exercises real stories more often.
+[tool] Bias generator toward text and rerun tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 4 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Task 5: feed extraction and the format dispatcher.
+[tool] Add htmlText and a no-decode link option
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Cleaning up the Atom `type` handling and the self-closing branch before writing the tests.
+[tool] Simplify Atom type and self-closing handling
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run tests for task 5
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Strip tags revealed by double escaping, rerun
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Task 5 green. The fix was for a double-escaped `<p>` that an example test caught, not a property. Marking task 5 and moving to word wrap.
+[tool] Mark task 5 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run tests for task 6
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 6 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Task 7: frame builders and the body text reader.
+[tool] Add frame builders and check row lengths
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the task 7 tests: header template, truncation, P2, P4 and P13 over story frames.
+[tool] Add task 7 tests and run the suite
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+All green. Checking that P4 isn't skipping most cases via `fc.pre` and that runtime is reasonable.
+[tool] Measure P4 coverage and property runtimes
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 7, allow prebuilt body rows
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Drop an unused re-export
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run tests for task 8
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+That failure is in my test: the line wrapped onto two rows. I'll read page 500 back with `bodyText` instead of joining raw rows.
+[tool] Read page 500 via bodyText and rerun
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Green. Now extending P2 and P13 to whole decks (the design uses the `doc` generator for them), and checking runtime so P6 can run the default 200 cases.
+[tool] Add deck-level P2/P13, check coverage and timing
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Task 8 green; P6 crosses the 399-story cap in about 8% of cases. Marking it and moving to task 9 (compile entry point).
+[tool] Mark task 8 done
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Add P12 and run the full suite for task 9
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+All 76 tests pass. Two last checks: that `/core` stays pure (no clock, randomness, DOM, network or Node imports) and that the P12 check actually rejects a bad colour pair.
+[tool] Check core purity and P12 sensitivity
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Mark task 9 and confirm the final state
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Tasks 1 to 9 (the core engine) are done and marked `[x]` in `tasks.md`. I ran `npm test` after each task, and the full suite now passes: 76 tests, 0 failures, about 2 seconds.
+
+Every correctness property from design.md that belongs to these tasks has a fast-check test running 200 cases: P1 to P14. P15 (the SSRF guard) belongs to task 10 and is not written yet.
+
+**No property found a real bug**, so there is no shrunk counterexample to report. Two example tests failed during the work:
+- **A real code bug, caught by an RSS fixture:** a double-escaped summary left a literal `<p>` in the story text. I fixed `core/feed.mjs`: when the second entity decode changes the text, the tags it reveals are now stripped too.
+- **A mistake in my own test:** a page-500 line wrapped onto two rows, so my pattern match missed it. The test now reads the page back as text.
+
+The engine is pure. `/core` imports only other `/core` files, and a search found no clock, randomness, DOM, network or Node built-ins. I also checked that the contrast test does flag blue text on black.
+
+**Where I departed from the spec, or filled a gap:**
+- **Extra files:** to keep files small, the engine has four helper modules (`text.mjs`, `tokenize.mjs`, `html.mjs`, `feed.mjs`). `extract.mjs` re-exports everything the design lists. The tests are also spread over more files than the design names.
+- **`storyFrames` return value:** it returns `{frames, droppedChars}` rather than just the frames, and `droppedChars` is measured from the text actually cut.
+- **P14 input filter:** the generated feed text excludes literal entity-like strings such as `<`. The design decodes feed summaries twice on purpose, so text like that can't be told apart from a double-escaped feed. The test file has a comment explaining this.
+- **Strict decoding:** `decodeFrame` rejects trailing spaces in an encoded row, because `encodeFrame` never writes them.
+- **Missing source size:** if a host calls `compile` without a source byte count, it records the UTF-8 length of the text it was given. If a source has no number at all, page 500 says "not measured" rather than guessing.
+
+Nothing is committed. The changes are in `core/`, `test/`, `package.json` and `tasks.md`. `kiro-logs/02-build-core.log` was already untracked when I started, and I left it alone. Task 10 (URL validation and the SSRF guard) is next.
