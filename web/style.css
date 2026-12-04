@@ -159,8 +159,15 @@ button.button-lg { font-size: 1.125rem; line-height: 1.75rem; }
 button.button-md { font-size: 1rem; line-height: 1.5rem; }
 button.button-sm { font-size: 0.875rem; line-height: 1.25rem; }
 
-.fastext { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.fx { min-height: 48px; padding: 8px 4px; color: var(--t0); overflow-wrap: anywhere; }
+/* Labels never wrap. Measured in Chrome with the system-ui fallback: the longest label,
+   "Sources", is 55px wide at 14px; keys are 69px wide at 320px and 1280px viewports,
+   76px at 375px and 171px at 768px, leaving room inside the 2px side padding. */
+.fastext { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.fx {
+  min-height: 48px; padding: 8px 2px; color: var(--t0);
+  white-space: nowrap; overflow-wrap: normal; word-break: keep-all;
+}
+button.fx.button-md { font-size: 0.875rem; line-height: 1.25rem; }
 .fx-red, .fx-red:hover { background: var(--t1); }
 .fx-green, .fx-green:hover { background: var(--t2); }
 .fx-yellow, .fx-yellow:hover { background: var(--t3); }

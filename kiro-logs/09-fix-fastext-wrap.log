@@ -1,0 +1,90 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the CSS change.
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Measured: "Sources" is 55 px at 14 px in system-ui; keys are 69 px (1280 and 320), 76 px (375), 171 px (768). Updating the comment to those numbers, then cleaning up and running tests.
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Fastext labels now stay on one line at every width you listed. The fix is in `web/style.css` only, and `npm test` passes all 153 tests.
+
+**Cause:** the `.fx` rule had `overflow-wrap: anywhere`, and the labels were 16 px. In the 320 px side panel at 1280 px, "Sources" was wider than the space inside its key, so the browser broke it inside the word.
+
+**Fix:**
+- `.fx` now uses `white-space: nowrap; overflow-wrap: normal; word-break: keep-all`.
+- The side padding went from 4 px to 2 px.
+- The labels are 14 px (0.875rem, the existing small step on the type scale).
+- The Fastext grid uses `minmax(0, 1fr)` columns, so a label can't push its column wider.
+
+**Measured in headless Chrome** (layout uses the system-ui fallback font, as on the live site): "Sources" is 55 px wide, the longest label the engine produces.
+
+| Viewport | Key width | Key height | Breaks | Horizontal scroll |
+|---|---|---|---|---|
+| 1280x720 | 69 px | 48 px | none | none |
+| 768 px | 171 px | 48 px | none | none |
+| 375 px | 76 px | 48 px | none | none |
+| 320 px | 69 px | 48 px | none | none |
+
+At each width I tried every label (Index, Next, Prev, Story, Link, Sources) on every key. Each stayed on one line and none overflowed its key. These measurements are in a comment next to the rule.
+
+The text colours are unchanged, so the contrast ratios listed at the top of the CSS still hold (blue key 8.59:1, lowest is red at 5.25:1).
+
+I didn't commit anything. The untracked `kiro-logs/09-fix-fastext-wrap.log` was already there when I started, and I left it alone.
