@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "README claims sync",
+  "description": "When README.md or bench results change, check every claim maps to a file, test or bench number.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["README.md", "bench/results.json"] },
+  "then": { "type": "askAgent", "prompt": "Run node scripts/claims-check.mjs and fix any README number that does not match bench/results.json." }
+}

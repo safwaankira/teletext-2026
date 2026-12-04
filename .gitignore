@@ -1,0 +1,4 @@
+node_modules/
+.netlify/
+demo/*.mp4
+.DS_Store

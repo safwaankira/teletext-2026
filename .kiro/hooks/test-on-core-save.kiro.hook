@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Test on core save",
+  "description": "When a core module changes, run the unit and property-based tests and fix failures before moving on.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "core/**/*.mjs",
+      "netlify/functions/**/*.mjs"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run npm test. If any test or fast-check property fails, show the shrunk counterexample and fix the code, not the test."
+  }
+}

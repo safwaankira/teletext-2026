@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Spooky but readable",
+  "description": "When web files change, check contrast pairs in style.css meet WCAG AA and the layout works at 375 px.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["web/**/*.css", "web/**/*.html"] },
+  "then": { "type": "askAgent", "prompt": "Check every text/background colour pair in web/style.css for a contrast ratio of at least 4.5:1 and report any that fail, then fix them." }
+}

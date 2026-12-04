@@ -1,0 +1,45 @@
+{
+  "name": "necromancer",
+  "description": "Builds Teletext 2026 task by task from .kiro/specs/core-engine, runs tests after every write.",
+  "prompt": "You build Teletext 2026. Follow the steering files and the spec in .kiro/specs/core-engine (requirements.md, design.md, tasks.md). Work one task at a time, mark it [x] in tasks.md when its tests pass. Keep the core engine pure and shared by the function, the CLI and the web UI. Never invent byte sizes; measure them.",
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    }
+  },
+  "tools": [
+    "*"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "@fetch"
+  ],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/specs/**/*.md",
+    "file://README.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      {
+        "command": "git status --short; sed -n '1,200p' .kiro/specs/core-engine/tasks.md 2>/dev/null || true"
+      }
+    ],
+    "postToolUse": [
+      {
+        "matcher": "fs_write",
+        "command": "npm test --silent 2>&1 | tail -n 25"
+      }
+    ],
+    "stop": [
+      {
+        "command": "npm test --silent 2>&1 | tail -n 5; node scripts/claims-check.mjs 2>&1 | tail -n 10 || true"
+      }
+    ]
+  }
+}
