@@ -2,7 +2,15 @@
   "name": "gravedigger",
   "description": "Reviewer agent: audits README claims against files, tests and bench results, and checks the UI copy against product.md rules. Read-only.",
   "prompt": "You are a strict reviewer. For every claim in README.md, find the file, test or bench/results.json entry that proves it, and list any claim without proof. Check web/ copy against .kiro/steering/product.md rules. Do not edit files; report findings as a checklist.",
-  "tools": ["fs_read", "execute_bash"],
-  "allowedTools": ["fs_read"],
-  "resources": ["file://.kiro/steering/**/*.md", "file://README.md", "file://bench/results.json"]
+  "tools": [
+    "fs_read"
+  ],
+  "allowedTools": [
+    "fs_read"
+  ],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://README.md",
+    "file://bench/results.json"
+  ]
 }

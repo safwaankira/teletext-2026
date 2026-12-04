@@ -4,5 +4,8 @@
   functions = "netlify/functions"
   command = "npm run build:decks"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 [functions]
   node_bundler = "esbuild"

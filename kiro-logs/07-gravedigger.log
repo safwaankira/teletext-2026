@@ -1,0 +1,79 @@
+[tool] Running: git status --short | head; ls -R . | grep -v node_modules | head -100; wc -l core/*.mjs netlify/functions/*.mjs cli/*.mjs web/*.* scripts/*.mjs test/* 2>/dev/null
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[tool] status: Failed: Running: git status --short | head; ls -R . | grep -v node_modules | head -100; wc -l core/*.mjs netlify/functions/*.mjs cli/*.mjs web/*.* scripts/*.mjs test/* 2>/dev/null
+[tool] Reading listing teletext-2026
+[tool] status: Completed
+[tool] Reading index.html:1, app.mjs:1, tune.mjs:1, nav.mjs:1, render.mjs:1
+[tool] Reading style.css:1, compile.mjs:1, fetch.mjs:1, guard.mjs:1, netlify.toml:1, package.json:1, bench-sites.txt:1, README.md:1
+[tool] Reading layout.mjs:1, pages.mjs:1, encode.mjs:1, extract.mjs:1, html.mjs:1, text.mjs:1, index.mjs:1
+[tool] Reading teletext.mjs:1, deck.mjs:1, bench.mjs:1, claims-check.mjs:1, necromancer.json:1, gravedigger.json:1, mcp.json:1, test-on-core-save.kiro.hook:1, claims-sync.kiro.hook:1, a11y-on-web-save.kir...
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading tasks.md:1, 06-readme.log:1, 07-gravedigger.log:1, 05-benchmark.log:1
+[tool] Reading 02-build-core.log:1, 03-build-function-cli.log:1, 01-spec.log:1
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading arbitraries.mjs:1, encode.test.mjs:1, compile.test.mjs:1, compile-core.test.mjs:1, style.test.mjs:1
+[tool] Reading layout.test.mjs:1, pages.test.mjs:1, feed.test.mjs:1, extract.test.mjs:1, html.test.mjs:1
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading attributes.test.mjs:1, fetch.test.mjs:1, handler.test.mjs:1, deck.test.mjs:1
+[tool] Reading 04-build-web-ui.log:1, claims.test.mjs:1, render.test.mjs:1-60, requirements.md:1
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading CLAUDE_TASK.md:1, .gitignore:1, design.md:1-40
+[tool] status: Completed
+# README and web copy audit
+
+I couldn't run anything: shell commands are denied when the agent runs non-interactively. So `npm test` and `npm run claims` were not re-run. The test results below come from reading the test files and the logs (`06-readme.log` reports 153 passing tests and a passing claims check). I did the benchmark arithmetic by hand. No files were edited.
+
+## README claims with proof
+
+- [x] **Benchmark numbers.** The median (214.9x), range (96.8x to 767.2x), totals (6,309,266 and 29,512 bytes) and overall ratio (213.8x) all match `bench/results.json`. I re-added the 7 rated sites and re-sorted their ratios by hand, and the numbers are correct.
+- [x] **Benchmark details.** The failures (Reuters 401, AP 403, `upstream_status`), the n/a site (Hacker News, `ratio: null`), the date and the Node version all match `results.json`.
+- [x] **Source bytes are counted after decompression.** `readBody` in `netlify/lib/fetch.mjs` counts bytes after decoding, and the gzip test in `test/fetch.test.mjs` checks it.
+- [x] **The 40x24 grid, the 8 colours and the 2,048-byte page limit.** Covered by P1 (`test/pages.test.mjs`), P9 (`test/encode.test.mjs` and `test/compile-core.test.mjs`) and the palette tests in `test/attributes.test.mjs`.
+- [x] **Extraction drops script, style, nav, footer, aside and form text, and handles entities and G0.** Covered by `test/html.test.mjs`, `test/extract.test.mjs` and `test/feed.test.mjs`.
+- [x] **Word wrap, the row layout, subpages, page numbering and the Fastext map.** Covered by P3 and P13 in `test/layout.test.mjs`, and P5, P6 and P7 in `test/pages.test.mjs`.
+- [x] **The SSRF guard.** Covered by `guardedLookup` in `fetch.mjs` and by `test/fetch.test.mjs`, which checks a public name that resolves to loopback and a redirect to a private address. Also covered by P15 and the ports test in `test/compile.test.mjs`.
+- [x] **Fetch limits.** The 3-redirect limit, the 3 MB cap (3,145,728 bytes, including a brotli bomb) and the 8 s timeout are all in `fetch.mjs`. The 8 s value is a constant there; the tests use a 300 ms timeout instead.
+- [x] **URLs are never logged.** `test/handler.test.mjs` checks every log line matches `/^compile \d{3} \d+ms$/`.
+- [x] **The web UI only decodes.** It imports nothing but `web/core/attributes.mjs` and `web/core/encode.mjs`, and `test/web-core.test.mjs` fails if those copies drift from `core/`.
+- [x] **15 properties at 200 runs each.** P1 to P15 are all present, each with `numRuns: 200`. P12 is in `test/attributes.test.mjs`.
+- [x] **No property found a real bug; an RSS fixture caught the double-escaped `<p>`; a mutation check confirmed P15.** All three are in the logs (`02-build-core.log` and `03-build-function-cli.log`).
+- [x] **MCP fetch was never called.** No log shows it.
+- [x] **All 22 tasks are marked `[x]`, and the browser and accessibility results are in `tasks.md`.** True, and the Chrome accessibility-tree caveat is recorded there too.
+- [x] **The rest.** The story and deck limits (399 stories, 19 preloaded), "3 MB or more" in `formatStatus`, `netlify.toml`, the npm scripts and the LICENSE file all check out.
+
+## Claims that are unproven, overstated or inaccurate
+
+- [ ] **"Nothing waits on the network."** Page 100 waits for a fetch of `decks/default.json`, which is 23,688 bytes. The request is same-origin and preloaded, but it is still a network request.
+- [ ] **Arif's case: "a page under 2 KB loads."** He never downloads a single 2 KB page. A first visit fetches about 69.9 KB before compression: the HTML, CSS and JS files plus the full deck, going by file sizes on disk. A Tune-in request returns the whole deck for that site, and that response size has never been measured. The benchmark discloses its 5-story subset, but this sentence implies a 2 KB download.
+- [ ] **"A news homepage of several megabytes."** The measured HTML ranges from 0.37 to 1.56 MB, and the repo doesn't measure full page weight with images and scripts. The claim has no source.
+- [ ] **"`npm run claims` checks every benchmark number."** The checker only looks at tagged numbers and numbers with a comma, a decimal point or a unit. "10 sites", "2 failed", "7 sites", "first 5 story pages", 401 and 403 are not checked. They are correct today, but "every" is overstated.
+- [ ] **"Use `netlify dev`" for Tune in.** That route was never shown to work. `netlify dev` hung in task 18 and wasn't re-run in task 22 (`tasks.md`).
+- [ ] **"`gravedigger` is a read-only reviewer."** Its `tools` list includes `shell`. Only the missing approval in headless mode kept it read-only. Run with `--trust-all-tools`, it could run any command.
+- [ ] **The function "stores nothing"** (also in the UI copy, see below). Successful responses send `Cache-Control: public, max-age=300` (`compile.mjs`), so browsers, and possibly Netlify's CDN, can keep compiled decks for 5 minutes.
+- [ ] **"Body text across all subpages equals the extracted text."** P10 only holds when no story hits the 99-subpage cap (`fc.pre(deck.truncatedPages.length === 0)`). Known limits doesn't mention that cap.
+- [ ] **"Fastext: ... link page."** That's only true on story pages. On page 100 and page 500 blue opens Sources, and on link pages yellow opens Story (`FASTEXT` in `core/layout.mjs`).
+- [ ] **IDE hook scope.** `test-on-core-save` watches `core/**` and `netlify/functions/**`, but the guard and fetch code are in `netlify/lib/`, which no hook watches. The contrast hook watches only `.css` and `.html`.
+- [ ] **"Every colour pair meets WCAG AA."** True with scanlines off. With scanlines on, red on black is 4.59:1 only on average (`style.css` comment); the darkened pixel rows are lower.
+- [ ] **"Needs Node 22."** Nothing pins it. `package.json` has no `engines` field, and `netlify.toml` sets no Node version.
+- [ ] **The live URL.** The only evidence is `06-readme.log`, which says the site answered with status 200. I couldn't check it in this run.
+- [ ] **"Built by the Kiro CLI" leaves out the orchestrator.** `CLAUDE_TASK.md` shows Claude Code drove the Kiro runs and handled git and deploy, and the steering, requirements, agents and hooks were written before Kiro started. The README says only that `requirements.md` was written first. Also, `CLAUDE_TASK.md` is not in `.gitignore`, so it will be pushed to the public repo. Decide whether you want that.
+- [ ] **Log list.** The README names `01` to `06`, but `07-gravedigger.log` now exists.
+- [ ] **Arif.** He is described as a real person. If he's a persona, say so, to stay clear of product.md's "no fake testimonials" rule.
+
+## Web copy against product.md
+
+- [x] **No em dashes, gradients or lorem ipsum.** `test/style.test.mjs` checks `index.html` and `style.css`. I read the strings in `app.mjs`, `tune.mjs`, `nav.mjs` and `render.mjs` myself and found none, but no test covers JS strings. `toG0` turns em dashes in feed text into `-`.
+- [x] **No logos or brand names in the shell.** Deck labels are neutral ("World news", "India news", "Tech news"). The README names news sites only in the benchmark.
+- [x] **Authentic look and feel.** 40x24 grid, the 8 colours, double height, the mosaic band, the ticking counter, scanlines off by default, and Fastext buttons and keys.
+- [x] **Payoff first.** Page 100 shows on load (53 ms in the task 17 check), and found pages land after 600 ms (`FOUND_MS`).
+- [x] **Honest numbers.** Page and source bytes in the status bar are measured. The index and page 500 show a labelled total of the 3 sources, and the fallback page shows "Source not measured".
+- [x] **Accessible.** Real DOM text, mosaics hidden from screen readers, a skip link, a "Searching for page N" announcement, controls at least 44 px tall, and axe finding no violations at 1280 px and 375 px (task 20).
+- [ ] **"Nothing is stored." and "No accounts, no cookies, nothing stored."** (the Tune-in hint and the footer in `index.html`). These conflict with the 5-minute public cache described above. Either say "Nothing is saved; results may be cached for 5 minutes", or send `no-store`.
+- [ ] **"Live headlines."** The deck only changes when the site is deployed (`netlify.toml` build command), and there's no scheduled rebuild. Headlines get older until the next deploy.
+- [ ] **Brand names in deck content (decide whether this is allowed).** Page 500 and the link pages show feed URLs such as `feeds.bbci.co.uk` and `hnrss.org`, and headlines can contain brand names ("BBC boss warns...", noted in `04-build-web-ui.log`). The Tune-in success message shows the site's host name.

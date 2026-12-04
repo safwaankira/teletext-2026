@@ -7,7 +7,8 @@
     "type": "fileEdited",
     "patterns": [
       "core/**/*.mjs",
-      "netlify/functions/**/*.mjs"
+      "netlify/functions/**/*.mjs",
+      "netlify/lib/**/*.mjs"
     ]
   },
   "then": {

@@ -307,7 +307,7 @@ SSRF approach: `node:https`/`node:http` request with a custom `lookup` that reso
 
 Charset: from `Content-Type`, else `<meta charset>` in the first 1 KB, else UTF-8; decoded with `TextDecoder` (`fatal: false`).
 
-Privacy: the function stores nothing and logs only status codes and durations, not URLs. Responses get `Cache-Control: public, max-age=300` (results depend only on the public URL). No cookies are set or forwarded.
+Privacy: the function stores nothing personal and logs only status codes and durations, not URLs. Responses get `Cache-Control: public, max-age=300` (results depend only on the public URL), so browsers and the CDN may keep a compiled deck for 5 minutes. No cookies are set or forwarded.
 
 ### Web UI
 

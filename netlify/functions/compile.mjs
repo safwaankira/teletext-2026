@@ -1,6 +1,7 @@
 // Netlify Function (v2): GET /.netlify/functions/compile?url=...
 // Fetches a public page or feed through the SSRF guard and returns Deck JSON.
-// Stores nothing; logs only the status code and duration, never the URL.
+// Stores nothing personal; logs only the status code and duration, never the URL.
+// Successful responses are public for 5 minutes (max-age=300), so browsers and the CDN may cache them.
 import { compile } from '../../core/index.mjs';
 import { safeFetch } from '../lib/fetch.mjs';
 import { FetchError } from '../lib/guard.mjs';
