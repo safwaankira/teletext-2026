@@ -37,7 +37,7 @@ Arif is a persona, not a real user: a delivery rider in Kolkata who reads the ne
 The news homepages in the benchmark were 367,036 <!-- bench:sites[0].sourceBytes --> to 1,563,486 <!-- bench:sites[4].sourceBytes --> bytes of HTML alone, before any images or scripts.
 
 What Arif actually downloads, measured against the live site on 2026-12-04 with `node scripts/first-visit-bytes.mjs` (compressed transfer, as a browser requests it):
-- A first visit: 21,398 bytes of file bodies (the HTML, CSS, six JS modules and the preloaded deck) plus about 4.4 KB of response headers. The deck alone is 23,688 bytes on disk and 4,598 bytes on the wire. After that, flipping pages downloads nothing.
+- A first visit: 21,818 bytes of file bodies (the HTML, CSS, six JS modules and the preloaded deck) plus about 4.3 KB of response headers. The deck alone is 24,040 bytes on disk and 4,812 bytes on the wire. After that, flipping pages downloads nothing.
 - A Tune in: the function returns the whole compiled deck in one response. For one large news homepage (1,562,388 bytes of HTML, 354 frames) that was 21,144 bytes compressed. A single 2 KB page is never downloaded on its own.
 
 The script's numbers move by a few hundred bytes between runs (the CDN's compression varies, and the deck changes on each deploy). Teletext pages are also free of distractions, readable on any screen and quick to flip through with one thumb.
@@ -79,7 +79,7 @@ Details:
 - Hooks in `.kiro/hooks/`: run tests when `core/`, the function or `netlify/lib/` changes, check colour contrast when a CSS or HTML file in `web/` changes, and run the claims check when this README or the bench results change. These are IDE hooks; in the headless CLI runs, the necromancer agent hooks above did that job.
 - MCP: the `fetch` server (`uvx mcp-server-fetch`) is configured in `.kiro/settings/mcp.json` and in the necromancer agent. The logs do not show it being called; the feeds and the benchmark were fetched through the app's own `safeFetch`.
 - Property-based tests: 15 correctness properties from `design.md`, written with fast-check at 200 runs each (for example: encode then decode returns the identical frame, every page is at most 2,048 bytes, every SSRF-blocked range stays blocked, and the body text across all story pages equals the extracted text for any deck where no story hits the 99-subpage cap). The logs report that no property found a real bug. An RSS fixture test did catch one: a double-escaped summary left a literal `<p>` in the text. A deliberate mutation check confirmed that the SSRF property catches a broken range.
-- Logs: every Kiro run is saved in `kiro-logs/`: `01-spec.log`, `02-build-core.log`, `03-build-function-cli.log`, `04-build-web-ui.log`, `05-benchmark.log`, `06-readme.log`, `07-gravedigger.log` (the review) and `08-fix-audit.log` (the fixes for it).
+- Logs: every Kiro run is saved in `kiro-logs/`: `01-spec.log`, `02-build-core.log`, `03-build-function-cli.log`, `04-build-web-ui.log`, `05-benchmark.log`, `06-readme.log`, `07-gravedigger.log` (the review), `08-fix-audit.log` (the fixes for it), `09-fix-fastext-wrap.log` (Fastext labels kept on one line) and `10-readme-refresh.log` (this README update).
 
 ## Known limits
 

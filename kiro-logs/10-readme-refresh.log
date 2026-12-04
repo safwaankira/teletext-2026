@@ -1,0 +1,35 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+README does not mention design.md's line count (406 lines), so nothing to add there. Measuring now.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Today is still 2026-12-04, and the live deck matches the local file byte for byte. Updating the README.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+I updated README.md with today's measurements. `npm test` passes all 153 tests and `npm run claims` reports OK.
+
+**Byte figures.** I re-ran `scripts/first-visit-bytes.mjs` against the live site on 2026-12-04 at 18:46 UTC, which is the same date the README already gives:
+- **First visit:** 21,818 bytes of file bodies (was 21,398) plus about 4.3 KB of response headers (was about 4.4 KB).
+- **Deck:** 24,040 bytes on disk (was 23,688) and 4,812 bytes on the wire (was 4,598). The live `decks/default.json` is identical, byte for byte, to the local `web/decks/default.json`.
+
+**Kiro logs list.** I added `09-fix-fastext-wrap.log` (Fastext labels kept on one line) and `10-readme-refresh.log` (this README update).
+
+**design.md line count.** The README doesn't mention how many lines `design.md` has, so I added nothing. For reference, it has 406 lines.
+
+The Tune-in figure (21,144 bytes) is unchanged, because you only asked for the first-visit and deck numbers. Re-measuring it would need the script's `--tune URL` option. The claims check doesn't cover any of these figures, because it only compares benchmark numbers.
