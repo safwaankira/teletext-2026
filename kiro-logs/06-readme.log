@@ -1,0 +1,52 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Survey workspace, bench results and config
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read claims checker, Kiro config and file layout
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run tests and measure deck and file sizes
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Find property-test findings in Kiro logs
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Check whether MCP fetch appears in logs
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Check whether the live site responds
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Fix skip markers, add LICENSE, run claims check and tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Confirm the checker catches a changed README number
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+I wrote `README.md` and added a `LICENSE` file. `node scripts/claims-check.mjs` passes, and `npm test` passes all 153 tests. I also changed two numbers in a copy of the README and the checker flagged both, so it really is reading the README.
+
+**Where the numbers come from:**
+- **Benchmark headline:** taken from `bench/results.json`. The median is 214.9x over the 7 sites that gave readable stories, ranging from 96.8x to 767.2x. Those sites total 6,309,266 source bytes against 29,512 Teletext bytes, which is 213.8x overall.
+- **Checked numbers:** each benchmark number carries a `<!-- bench:... -->` tag, so the checker compares it with that exact field in `results.json`.
+- **Caveat:** the README says source bytes count the HTML document only, with no images, CSS, JS or fonts. It lists both failures (`reuters.com` answered 401, `apnews.com` answered 403) and the n/a site (`news.ycombinator.com`, no readable story, left out of the median and totals).
+- **Other numbers:** these come from the spec, `package.json` or the deck itself, such as the 8 s timeout, the 3 MB cap, 19 headlines, 399 stories, and 2,048 bytes per page. I left out exact deck page sizes because the deck is rebuilt on every deploy and those numbers would go stale.
+
+**Things you might not expect:**
+- **License holder:** `LICENSE` names "SK MD SAFWAANUDDIN", 2026. I took the name from `CLAUDE_TASK.md`, because the repo had no license file.
+- **MCP fetch:** the fetch server is set up, but the Kiro logs never show it being called. The README says so, and says the feeds and benchmark went through the app's own `safeFetch`.
+- **Hooks:** the three files in `.kiro/hooks/` are IDE hooks. In the headless CLI runs, the necromancer agent's own hooks ran the tests and the claims check instead. The README explains this.
+- **Property tests:** the README reports what the logs show. No property test found a real bug. An RSS fixture test caught a double-escaping bug, and a deliberate code break confirmed the address-blocking test catches it.
+- **Live link:** https://teletext-2026.netlify.app and its deck file both answered with status 200. I did not test the site in a browser.
+- **Gravedigger:** I did not run the gravedigger review of the README. `CLAUDE_TASK.md` lists it as the next step.
